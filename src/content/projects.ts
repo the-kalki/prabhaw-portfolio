@@ -122,6 +122,6 @@ export const projects = {
         github: "https://github.com/the-kalki/prabhaw-portfolio.git",
         live: "https://prabhaw.vercel.app/",
       },
-},
+    },
   ],
 };
