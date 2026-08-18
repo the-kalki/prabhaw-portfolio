@@ -46,7 +46,7 @@ export default function About() {
               <div className="text-xs opacity-40 uppercase tracking-widest">Projects</div>
             </div>
             <div>
-              <div className="text-3xl font-bold mb-1">20+</div>
+              <div className="text-3xl font-bold mb-1">25+</div>
               <div className="text-xs opacity-40 uppercase tracking-widest">Tech Stack</div>
             </div>
             <div>

@@ -7,23 +7,24 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "Prabhaw | DevOps Engineer & Frontend Architect",
-  description: "Crafting immersive digital experiences with focus on performance, accessibility, and modern aesthetics. Explore my portfolio of full-stack projects and cloud-native architectures.",
-  keywords: ["Frontend Architect", "DevOps Engineer", "React", "Next.js", "TypeScript", "AWS", "Kubernetes", "Web Development", "Portfolio"],
+  metadataBase: new URL("https://prabhaw.vercel.app"),
+  title: "Prabhaw | AI Product Engineer & Full-Stack Developer",
+  description: "Crafting intelligent AI products, high-performance web applications, and resilient cloud architectures. Explore my portfolio of AI, full-stack, and DevOps systems.",
+  keywords: ["AI Product Engineer", "Full-Stack Developer", "Next.js", "React", "TypeScript", "Python", "Groq", "Supabase", "DevOps Engineer", "AWS", "Portfolio"],
   authors: [{ name: "Prabhaw Kumar" }],
   openGraph: {
-    title: "Prabhaw | DevOps Engineer & Frontend Architect",
-    description: "DevOps Engineer & Frontend Architect specializing in building scalable web applications and automated infrastructure.",
-    url: "https://prabhaw.vercel.app", // Using placeholder, assuming future deployment domain
+    title: "Prabhaw | AI Product Engineer & Full-Stack Developer",
+    description: "AI Product Engineer & Full-Stack Developer building intelligent web applications, distributed pipelines, and automated cloud infrastructure.",
+    url: "https://prabhaw.vercel.app",
     siteName: "Prabhaw's Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prabhaw | DevOps Engineer & Frontend Architect",
-    description: "DevOps Engineer & Frontend Architect. Building the future of web.",
-    creator: "@prabhaw", // Placeholder handle
+    title: "Prabhaw | AI Product Engineer & Full-Stack Developer",
+    description: "AI Product Engineer & Full-Stack Developer. Building the future of intelligent web products.",
+    creator: "@prabhaw",
   },
   robots: {
     index: true,

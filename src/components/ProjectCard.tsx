@@ -1,12 +1,14 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Github, ExternalLink } from "lucide-react";
+import { Github, ExternalLink, ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, MouseEvent } from "react";
 
 type Props = {
   project: {
+    slug?: string;
     title: string;
     domain: string;
     description: string;
@@ -16,6 +18,7 @@ type Props = {
     links: {
       github?: string;
       live?: string;
+      demo?: string;
     };
   };
 };
@@ -63,6 +66,8 @@ export default function ProjectCard({ project }: Props) {
     y.set(0);
   }
 
+  const detailUrl = project.slug ? `/projects/${project.slug}` : "#";
+
   return (
     <motion.div
       ref={containerRef}
@@ -73,7 +78,7 @@ export default function ProjectCard({ project }: Props) {
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      className="group relative perspective-1000"
+      className="group relative perspective-1000 h-full"
     >
       {/* Spotlight Effect Layer */}
       <motion.div
@@ -91,61 +96,77 @@ export default function ProjectCard({ project }: Props) {
         style={{ transform: "translateZ(50px)" }}
         className="glass p-8 md:p-10 rounded-[2.5rem] h-full flex flex-col group transition-all duration-500 hover:bg-[var(--foreground)]/5 hover:border-[var(--glass-border)] border border-[var(--glass-border)]"
       >
-        <div className="flex justify-between items-start mb-8">
+        <div className="flex justify-between items-start mb-6">
           <div style={{ transform: "translateZ(30px)" }}>
             <span className="text-xs font-bold tracking-[0.2em] uppercase text-emerald-400 mb-2 block">
               {project.domain}
             </span>
-            <h3 className="text-3xl font-bold tracking-tight group-hover:text-emerald-400 transition-colors">
-              {project.title}
-            </h3>
+            <Link href={detailUrl} className="block group/link">
+              <h3 className="text-2xl md:text-3xl font-bold tracking-tight group-hover/link:text-emerald-400 transition-colors">
+                {project.title}
+              </h3>
+            </Link>
           </div>
-          <div className="flex gap-4" style={{ transform: "translateZ(40px)" }}>
+
+          <div
+            className="flex gap-2 shrink-0 z-20"
+            style={{ transform: "translateZ(40px)" }}
+          >
             {project.links.github && (
               <a
                 href={project.links.github}
                 target="_blank"
-                className="p-3 rounded-full bg-[var(--foreground)]/5 opacity-40 hover:opacity-100 hover:bg-[var(--foreground)]/10 transition-all active:scale-90"
+                rel="noopener noreferrer"
+                aria-label="GitHub Repository"
+                className="p-3 rounded-full bg-[var(--foreground)]/5 opacity-50 hover:opacity-100 hover:bg-[var(--foreground)]/10 transition-all active:scale-90"
               >
-                <Github size={20} />
+                <Github size={18} />
               </a>
             )}
             {project.links.live && (
               <a
                 href={project.links.live}
                 target="_blank"
-                className="p-3 rounded-full bg-[var(--foreground)]/5 opacity-40 hover:opacity-100 hover:bg-[var(--foreground)]/10 transition-all active:scale-90"
+                rel="noopener noreferrer"
+                aria-label="Live Demo"
+                className="p-3 rounded-full bg-[var(--foreground)]/5 opacity-50 hover:opacity-100 hover:bg-[var(--foreground)]/10 transition-all active:scale-90"
               >
-                <ExternalLink size={20} />
+                <ExternalLink size={18} />
               </a>
             )}
           </div>
         </div>
 
         <p
-          className="text-lg opacity-50 leading-relaxed mb-8 font-light"
+          className="text-base md:text-lg opacity-50 leading-relaxed mb-6 font-light"
           style={{ transform: "translateZ(20px)" }}
         >
           {project.description}
         </p>
 
         {project.image && (
-          <div
+          <Link
+            href={detailUrl}
             style={{ transform: "translateZ(60px)" }}
-            className="relative mb-8 overflow-hidden rounded-2xl border border-[var(--glass-border)] aspect-video"
+            className="relative mb-6 block overflow-hidden rounded-2xl border border-[var(--glass-border)] aspect-video group/img"
           >
             <Image
               src={project.image}
               alt={project.title}
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-110"
+              className="object-cover transition-transform duration-700 group-hover/img:scale-105"
               sizes="(max-width: 768px) 100vw, 500px"
             />
-          </div>
+            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center">
+              <span className="px-4 py-2 rounded-full glass text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+                Read Case Study →
+              </span>
+            </div>
+          </Link>
         )}
 
-        <div className="mt-auto" style={{ transform: "translateZ(30px)" }}>
-          <div className="flex flex-wrap gap-2 mb-8">
+        <div className="mt-auto flex flex-col" style={{ transform: "translateZ(30px)" }}>
+          <div className="flex flex-wrap gap-2 mb-6">
             {project.tech.map((t) => (
               <span
                 key={t}
@@ -156,22 +177,27 @@ export default function ProjectCard({ project }: Props) {
             ))}
           </div>
 
-          <ul className="space-y-4">
-            {project.highlights.map((h, i) => (
+          <ul className="space-y-3 mb-8">
+            {project.highlights.slice(0, 3).map((h, i) => (
               <li
                 key={i}
-                className="flex items-start gap-4 text-sm opacity-40 group-hover:opacity-60 transition-colors"
+                className="flex items-start gap-3 text-xs md:text-sm opacity-50 group-hover:opacity-75 transition-colors"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/40 mt-1.5 shrink-0" />
-                {h}
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/50 mt-1.5 shrink-0" />
+                <span>{h}</span>
               </li>
             ))}
           </ul>
+
+          <Link
+            href={detailUrl}
+            className="mt-auto w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl glass border border-[var(--glass-border)] text-sm font-semibold opacity-80 hover:opacity-100 hover:bg-emerald-500/10 hover:border-emerald-500/30 hover:text-emerald-400 transition-all active:scale-[0.98] group/btn"
+          >
+            <span>Explore Case Study</span>
+            <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+          </Link>
         </div>
       </div>
     </motion.div>
   );
 }
-
-
-

@@ -10,7 +10,7 @@ import { Sun, Moon } from "lucide-react";
 const navLinks = [
   { name: "About", id: "about" as const },
   { name: "Skills", id: "skills" as const },
-  { name: "Project", id: "projects" as const },
+  { name: "Projects", id: "projects" as const },
   { name: "Contact", id: "contact" as const },
   { name: "MySpace", id: "myspace" as const, external: true, href: "https://prabhaw-space.vercel.app/" },
 ];

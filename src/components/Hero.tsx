@@ -6,7 +6,12 @@ import { useStore } from "@/lib/store";
 import { useState, useEffect } from "react";
 import { Download } from "lucide-react";
 
-const roles = ["DevOps Eng.", "Cloud Architect.", "Frontend Dev."];
+const roles = [
+  "AI Product Eng.",
+  "Full-Stack Dev.",
+  "Cloud Architect.",
+  "DevOps Eng.",
+];
 
 export default function Hero() {
   const { setActiveSection, setLocked } = useStore();
@@ -80,7 +85,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-lg md:text-xl opacity-60 max-w-xl mb-10 leading-relaxed">
-              Orchestrating resilient cloud infrastructure with a focus on automation, scalability, and operational excellence.
+              Architecting intelligent AI products, modern full-stack web applications, and resilient cloud-native infrastructure.
             </p>
 
             <div className="flex flex-wrap gap-4 justify-center md:justify-start">
