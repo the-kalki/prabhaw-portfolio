@@ -68,6 +68,137 @@ export const projects: { heading: string; items: ProjectItem[] } = {
   heading: "Featured Projects",
   items: [
     {
+      slug: "tdds",
+      title: "The Design Dude Studio (TDDS) — Creative Agency Platform",
+      domain: "Creative Agency / Web Platform",
+      tagline: "High-conversion creative studio platform with interactive Bento service drawers, case study showcase, and WhatsApp lead routing.",
+      description:
+        "Production web platform for Ahmedabad-based creative studio The Design Dude Studio (TDDS), engineered with React 19, Vite 8, TypeScript, and Tailwind CSS for sub-1.2s LCP and zero layout shift.",
+      image: "/projects/tdds.png",
+      role: "Lead Frontend Engineer & Web Architect",
+      timeline: "2026",
+      status: "Live in Production",
+      highlights: [
+        "Lazy-loaded interactive drawers & modals (Lead Capture, Deliverables, Client Roster, Video Lightbox)",
+        "Conversion engine with bot honeypot protection and pre-formatted WhatsApp deep-link routing",
+        "Hardened Vercel deployment with strict CSP, HSTS, X-Frame-Options, and Schema.org JSON-LD SEO",
+        "Hardware-accelerated CSS marquee, preloaded Clash Display typography, and optimized WebP media pipeline",
+      ],
+      tech: [
+        "React 19",
+        "TypeScript",
+        "Vite 8",
+        "Tailwind CSS",
+        "Lucide React",
+        "Vercel",
+        "JSON-LD SEO",
+      ],
+      links: {
+        live: "https://www.thedesigndudestudio.com/",
+      },
+      details: {
+        overview:
+          "The Design Dude Studio (TDDS) is a live production web platform built for an Ahmedabad-based multidisciplinary creative agency specializing in content & video production, CGI ads, web development, social media management, performance advertising, and brand design. Engineered with an editorial alternating Ivory/Obsidian design system, it puts the studio's visual work front and center while converting visitors through frictionless interactive drawers.",
+        problemStatement:
+          "Creative agency websites frequently suffer from bloated media payloads, sluggish heavy animation libraries, high Cumulative Layout Shift (CLS), and fragmented enquiry flows that lose mobile leads before a conversation starts.",
+        solution:
+          "Architected a lightweight React 19 + Vite 8 application with zero heavy animation library overhead, React.lazy code-splitting for all interactive overlays, aspect-ratio-locked WebP assets, and a dual-route lead capture drawer that validates briefs and routes directly to WhatsApp Business with pre-filled UTF-8 encoded project context.",
+        targetAudience: [
+          "Retail, fashion, and luxury brands seeking high-retention commercial reels and brand identity",
+          "D2C founders scaling performance creative and Meta/Google advertising funnels",
+          "Event and hospitality companies looking for cinematic storytelling and web presence",
+        ],
+        useCases: [
+          {
+            title: "Interactive Service Exploration",
+            desc: "Browse 5 core creative pillars in an Obsidian Bento grid and inspect granular deliverables inside a slide-over drawer.",
+          },
+          {
+            title: "Editorial Work & Client Proof",
+            desc: "Explore commercial case studies (SWAG, SÚN, Bluekrit, Loyal Greens) alongside an infinite hardware-accelerated client brand marquee and client roster drawer.",
+          },
+          {
+            title: "Instant WhatsApp Lead Conversion",
+            desc: "Submit service needs and project briefs through a honeypot-protected Lead Capture Drawer that generates a structured WhatsApp enquiry deep-link.",
+          },
+        ],
+        architecture: {
+          summary:
+            "Built on React 19, TypeScript, Vite 8, and Tailwind CSS with a schema-driven content dictionary (`siteContent.ts`), on-demand `React.lazy` overlay bundles, and security-hardened Vercel edge headers.",
+          keyDecisions: [
+            {
+              title: "On-Demand Lazy Overlay Architecture",
+              explanation:
+                "Deferred LeadCaptureDrawer, DeliverablesDrawer, ClientRosterDrawer, VideoLightboxModal, and LegalModal via `React.lazy` and `Suspense`, keeping form and legal payloads out of the critical initial bundle.",
+            },
+            {
+              title: "Production Security & SEO Hardening",
+              explanation:
+                "Configured strict Vercel security headers (CSP, HSTS preload, X-Frame-Options DENY, Permissions-Policy), added a bot honeypot trap on lead forms, and embedded Schema.org `ProfessionalService` JSON-LD plus `llms.txt`.",
+            },
+            {
+              title: "Zero-CLS Media & Font Pipeline",
+              explanation:
+                "Pruned ~9.7MB of unused assets, standardized on WebP imagery with strict aspect ratios, and preloaded local `ClashDisplay` WOFF2 fonts with non-blocking Google Font stylesheets for sub-1.2s LCP.",
+            },
+          ],
+        },
+        features: [
+          {
+            category: "Interactive Studio Experience",
+            items: [
+              {
+                name: "Bento Services Grid & Deliverables Drawer",
+                description: "Interactive Obsidian bento cards that open slide-over deliverable breakdowns with direct service pre-selection into the enquiry drawer.",
+              },
+              {
+                name: "Featured Work & Client Roster",
+                description: "Editorial case study showcase paired with a hardware-accelerated infinite client marquee and expandable client roster drawer.",
+              },
+              {
+                name: "7-Step Process Strip & FAQ Accordion",
+                description: "Transparent breakdown of the studio's agile creative workflow, ownership rights, timelines, and engagement models.",
+              },
+            ],
+          },
+          {
+            category: "Conversion, Security & Performance",
+            items: [
+              {
+                name: "WhatsApp Deep-Link Lead Router",
+                description: "Structured enquiry drawer with bot honeypot protection that encodes client briefs directly into WhatsApp Business messages.",
+              },
+              {
+                name: "Strict Edge Security Headers",
+                description: "CSP, HSTS, X-Content-Type-Options, Referrer-Policy, and frame-ancestors protection enforced at the Vercel edge.",
+              },
+              {
+                name: "SEO & AI Discovery Ready",
+                description: "Full OpenGraph metadata, Schema.org LocalBusiness/ProfessionalService JSON-LD graph, sitemap.xml, and llms.txt.",
+              },
+            ],
+          },
+        ],
+        categorizedTech: [
+          {
+            category: "Frontend & Styling",
+            skills: ["React 19", "TypeScript", "Vite 8", "Tailwind CSS", "Lucide React", "CSS Design Tokens"],
+          },
+          {
+            category: "Performance, SEO & Deployment",
+            skills: ["Vercel Edge Hosting", "CSP & HSTS Security Headers", "Schema.org JSON-LD", "WebP Media Pipeline", "Oxlint"],
+          },
+        ],
+        challengesAndLearnings: [
+          {
+            challenge: "Delivering rich visual agency aesthetics and multiple interactive drawers without hurting Core Web Vitals on mobile.",
+            solution: "Replaced heavy animation dependencies with CSS hardware transforms, pruned 9.68MB of unused assets, preloaded hero WebP & WOFF2 fonts, and lazy-loaded all 5 interactive drawers/modals.",
+            impact: "Achieved crisp sub-1.2s LCP, zero layout shift, and a lean production bundle deployed live at thedesigndudestudio.com.",
+          },
+        ],
+      },
+    },
+    {
       slug: "dincharya",
       title: "Dincharya — AI Routine & Reflective Journal",
       domain: "AI Engineering / Full-Stack",
@@ -208,140 +339,6 @@ export const projects: { heading: string; items: ProjectItem[] } = {
             challenge: "Accurately transcribing spoken Hindi/Hinglish words mixed with English technical terms.",
             solution: "Designed a multi-stage prompt pipeline feeding raw Whisper transcripts into a specialized Llama 3.3 transliteration model.",
             impact: "Achieved over 95% phonetic accuracy on bilingual audio notes.",
-          },
-        ],
-      },
-    },
-    {
-      slug: "mansi-opticals",
-      title: "Mansi Opticals — Omnichannel Eyewear Platform",
-      domain: "HealthTech / E-Commerce",
-      tagline: "Omnichannel luxury eyewear platform with 4-step custom lens builder, prescription AI OCR, and optical lab telemetry.",
-      description:
-        "Next-generation optical platform engineered for precision eyewear, 4-step custom lens builder with AI OCR, clinical eye exam bookings, and optical lab telemetry.",
-      image: "/projects/mansi-opticals.jpg",
-      role: "Lead Full-Stack Architect",
-      timeline: "2026",
-      status: "Production Ready",
-      highlights: [
-        "Interactive 4-step custom lens builder with AI prescription OCR & dual PD webcam calculator",
-        "Clinical eye exam booking engine across multi-clinic locations with optometrist scheduling",
-        "5-stage live optical lab telemetry tracker from digital surfacing to QC and dispatch",
-        "Unified multi-item cart with INR GST tax-compliant invoicing and optometrist admin queue",
-      ],
-      tech: [
-        "Next.js 14",
-        "React 18",
-        "TypeScript",
-        "Tailwind CSS",
-        "Zustand",
-        "Framer Motion",
-      ],
-      links: {
-        live: "https://mansi-opticals.vercel.app/",
-      },
-      details: {
-        overview:
-          "Mansi Opticals is a modern omnichannel optical commerce and clinical optometry platform. It bridges high-end eyewear retail with certified clinical optometry, empowering patients to configure bespoke optical lenses, scan prescription slips, calculate pupillary distance via webcam, and book in-clinic eye exams.",
-        problemStatement:
-          "Buying prescription glasses online is notoriously complex: patients struggle to enter optical parameters (SPH, CYL, AXIS, ADD, PD) correctly, leading to high return rates and customer frustration.",
-        solution:
-          "Engineered a guided 4-step lens customizer with instant prescription OCR scanning, webcam-based pupillary distance measurement, and a verified optometrist backend queue to validate prescriptions prior to lens manufacturing.",
-        targetAudience: [
-          "Prescription eyewear customers looking for premium optical lenses and designer frames",
-          "Patients requiring clinical eye exam appointments with licensed optometrists",
-          "Optical laboratory technicians and optometrists verifying customer prescriptions",
-        ],
-        useCases: [
-          {
-            title: "Custom Lens Configuration",
-            desc: "Select frame, customize single vision/progressive lenses, choose refractive index (1.50 - 1.74), and add blue-shield/anti-glare coatings.",
-          },
-          {
-            title: "Clinical Exam Scheduling",
-            desc: "Book certified eye doctor appointments across physical clinic locations with automatic frame voucher credits.",
-          },
-          {
-            title: "Optical Lab Order Tracking",
-            desc: "Track manufacturing progress live across 5 discrete lab stages (Surfacing, Edging, Coating, QC, Dispatch).",
-          },
-        ],
-        architecture: {
-          summary:
-            "Built with Next.js 14 App Router and TypeScript, utilizing Zustand for complex client-side state synchronization between the multi-step customizer, recurring subscription engine, and unified checkout.",
-          keyDecisions: [
-            {
-              title: "Liquid Glass & Daylight Design System",
-              explanation:
-                "Implemented a medical-clarity design token system in Tailwind CSS using frosted glass layers, teal `#0D9488` medical accents, and dark mode toggles.",
-            },
-            {
-              title: "Zustand Multi-Store State Partitioning",
-              explanation:
-                "Isolated Cart, Lens Customizer, and Booking state machines into lightweight, modular Zustand stores to prevent re-render cascades.",
-            },
-            {
-              title: "Itemized Indian GST & Medical Invoicing",
-              explanation:
-                "Engineered compliant calculation logic for 12% Indian Medical GST on optical goods and deposit credits.",
-            },
-          ],
-        },
-        features: [
-          {
-            category: "E-Commerce & Lens Builder",
-            items: [
-              {
-                name: "4-Step Custom Lens Customizer",
-                description: "Guided wizard for lens type, prescription input, PD measurement, and refractive index selection.",
-              },
-              {
-                name: "AI Prescription OCR Simulation",
-                description: "Extracts SPH, CYL, AXIS, and ADD values from doctor prescription document uploads.",
-              },
-              {
-                name: "Webcam Pupillary Distance (PD) Scanner",
-                description: "Computer vision facial landmark measurement for single and dual pupillary distance.",
-              },
-              {
-                name: "Contact Lens Subscription Engine",
-                description: "Power matrix selector with recurring 15% discount on 1/3/6/12-month delivery cadences.",
-              },
-            ],
-          },
-          {
-            category: "Clinical & Operations",
-            items: [
-              {
-                name: "Multi-Clinic Booking Engine",
-                description: "Store locator, doctor profiles, time-slot selection, and automated ₹500 credit vouchers.",
-              },
-              {
-                name: "5-Stage Lab Telemetry Tracker",
-                description: "Real-time timeline tracking: Ingested → Optometrist Verified → Surfacing → QC → Dispatched.",
-              },
-              {
-                name: "Staff Verification Queue",
-                description: "Admin portal for optometrists to compare raw documents against digitized optical data.",
-              },
-            ],
-          },
-        ],
-        categorizedTech: [
-          {
-            category: "Frontend & UI",
-            skills: ["Next.js 14 (App Router)", "React 18", "TypeScript", "Tailwind CSS", "Framer Motion", "Lucide React"],
-          },
-          {
-            category: "State & Architecture",
-            skills: ["Zustand Stores", "Faceted Catalog Filters", "Multi-Step Form Wizard", "GST Pricing Engine"],
-          },
-        ],
-        challengesAndLearnings: [
-          {
-            challenge: "Managing multi-dimensional pricing matrices across frame variants, lens types, coatings, and index upgrades.",
-            solution: "Architected a deterministic mathematical pricing utility with comprehensive unit test coverage for accurate cart computations.",
-            impact: "Zero pricing discrepancies across complex mixed-item carts containing lenses, frames, and clinic deposits.",
           },
         ],
       },

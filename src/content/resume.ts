@@ -29,10 +29,10 @@ export const resume = {
         "Full-stack daily routine tracker & journal with voice note transcription, Hinglish transliteration, and real-time streaming AI insights.",
     },
     {
-      title: "Mansi Opticals — Omnichannel Eyewear Platform",
-      stack: "Next.js 14 · React 18 · TypeScript · Zustand · Tailwind CSS",
+      title: "The Design Dude Studio (TDDS) — Creative Agency Platform",
+      stack: "React 19 · TypeScript · Vite 8 · Tailwind CSS · Vercel",
       description:
-        "Luxury eyewear e-commerce platform with 4-step custom lens builder, prescription AI OCR, clinical eye exam bookings, and optical lab telemetry.",
+        "Production creative studio platform with lazy-loaded Bento service drawers, WhatsApp deep-link lead routing, strict CSP/HSTS headers, and Schema.org JSON-LD SEO.",
     },
     {
       title: "StyleAdda — Men's Fast-Fashion Storefront",
